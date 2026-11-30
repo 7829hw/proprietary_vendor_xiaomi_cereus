@@ -5,6 +5,7 @@
 soong_namespace {
     imports: [
         "device/xiaomi/cereus",
+        "device/xiaomi/cereus/libshims/camcust",
         "hardware/mediatek",
         "hardware/mediatek/libmtkperf_client",
     ],
@@ -7066,6 +7067,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcam.halsensor.so",
             ],
             shared_libs: [
+                "libcamcust_cereus",
                 "liblog",
                 "libcutils",
                 "libutils",
