@@ -127,17 +127,13 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/etc/ecc_list_OP20.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ecc_list_OP20.xml \
     vendor/xiaomi/cereus/proprietary/vendor/etc/fstb.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/fstb.cfg \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.gnss@2.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss@2.0-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.sensors@2.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors@2.0-service-mediatek.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/atci_service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/atci_service.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/atcid.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/atcid.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/audiocmdservice_atci.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/audiocmdservice_atci.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/bootperf.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/bootperf.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/camerahalserver.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/camerahalserver.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/em_hidl_user.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/em_hidl_user.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/fuelgauged_init.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/fuelgauged_init.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/fuelgauged_nvram_init.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/fuelgauged_nvram_init.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/gsm0710muxd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/gsm0710muxd.rc \
@@ -421,7 +417,6 @@ PRODUCT_PACKAGES += \
     libaurisysdemo \
     libbessound_hd_mtk_vendor \
     libblisrc32_vendor \
-    libbluetooth_mtk_pure \
     libbwc \
     libccci_util \
     libcustom_nvram \
@@ -524,7 +519,6 @@ PRODUCT_PACKAGES += \
     libMEOW_gift \
     libMEOW_qt \
     libMEOW_trace \
-    android.hardware.bluetooth@1.0-impl-mediatek \
     android.hardware.camera.provider@2.4-impl-mediatek \
     android.hardware.gnss@2.0-impl-mediatek \
     android.hardware.power@1.3-impl-mediatek \
@@ -588,10 +582,8 @@ PRODUCT_PACKAGES += \
     libasn1c_core \
     libasn1c_mapi \
     libaudiocomponentenginec \
-    libbluetooth_hw_test \
     libbluetooth_mtk \
-    libbluetooth_relayer \
-    libbluetoothem_mtk \
+    libbluetooth_mtk_pure \
     libbt-vendor \
     libcam.feature_utils \
     libcam.hal3a.cctsvr \
@@ -758,8 +750,6 @@ PRODUCT_PACKAGES += \
     libusc \
     libutinterface_custom_md \
     libutinterface_md \
-    libwifi-hal \
-    libwifitest \
     libwo \
     libwpfa \
     libwvaidl \
@@ -816,7 +806,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.pq@2.9 \
     vendor.microtrust.hardware.capi@2.0 \
     atci_service \
-    atcid \
     audiocmdservice_atci \
     bip \
     ccci_fsd \
@@ -824,18 +813,15 @@ PRODUCT_PACKAGES += \
     ccci_rpcd \
     charon \
     dconfig \
-    em_hidl \
     epdg_wod \
     fuelgauged \
     fuelgauged_nvram \
     gsm0710muxd \
     android.hardware.biometrics.fingerprint@2.1-service \
-    android.hardware.bluetooth@1.0-service-mediatek \
     android.hardware.drm-service.widevine \
     android.hardware.gnss@2.0-service-mediatek \
     android.hardware.graphics.allocator@4.0-service-mediatek \
     android.hardware.sensors@2.0-service-mediatek \
-    android.hardware.wifi@1.0-service-lazy-mediatek \
     camerahalserver \
     mtkfusionrild \
     vendor.mediatek.hardware.keymaster_attestation@1.1-service \
