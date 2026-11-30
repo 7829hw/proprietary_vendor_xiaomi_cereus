@@ -484,23 +484,14 @@ PRODUCT_PACKAGES += \
     libvolte_xdmc_shr \
     libvp8dec_sa.ca7 \
     libvp9dec_sa.ca7 \
-    cactus_hi556_sunny_mipi_raw_IdxMgr \
-    cactus_ov13855_ofilm_mipi_raw_IdxMgr \
-    cactus_s5k3l8_sunny_mipi_raw_IdxMgr \
     cactus_s5k5e8yx_ofilm_mipi_raw_IdxMgr \
     cactus_s5k5e8yx_ofilm_mipi_raw_tuning \
-    cereus_imx486_sunny_mipi_raw_IdxMgr \
-    cereus_imx486_sunny_mipi_raw_tuning \
     cereus_ov12a10_ofilm_mipi_raw_IdxMgr \
     cereus_ov12a10_ofilm_mipi_raw_tuning \
     cereus_s5k5e8yx_ofilm_mipi_raw_IdxMgr \
     cereus_s5k5e8yx_ofilm_mipi_raw_tuning \
-    cereus_s5k5e8yx_sunny_mipi_raw_IdxMgr \
-    cereus_s5k5e8yx_sunny_mipi_raw_tuning \
-    cereus_s5k5e8yxaux_ofilm_mipi_raw_IdxMgr \
-    cereus_s5k5e8yxaux_ofilm_mipi_raw_tuning \
-    cereus_s5k5e8yxaux_sunny_mipi_raw_IdxMgr \
-    cereus_s5k5e8yxaux_sunny_mipi_raw_tuning \
+    cereus_s5k5e8yxaux_mipi_raw_IdxMgr \
+    cereus_s5k5e8yxaux_mipi_raw_tuning \
     com.fingerprints.extension@1.0 \
     libEGL_mtk \
     libGLES_meow \
@@ -510,7 +501,15 @@ PRODUCT_PACKAGES += \
     libMEOW_gift \
     libMEOW_qt \
     libMEOW_trace \
-    android.hardware.camera.provider@2.4-impl-mediatek \
+    gc02m1_mipi_raw_IdxMgr \
+    gc02m1_sw_mipi_raw_IdxMgr \
+    gc02m1b_mipi_raw_IdxMgr \
+    gc02m1b_sw_mipi_raw_IdxMgr \
+    gc5035_mipi_raw_IdxMgr \
+    hi1336_mipi_raw_IdxMgr \
+    hi556_mipi_raw_IdxMgr \
+    hi556_txd_mipi_raw_IdxMgr \
+    android.hardware.camera.provider@2.6-impl-mediatek \
     android.hardware.gnss@2.0-impl-mediatek \
     flp.default \
     fpc_fingerprint.mt6765 \
@@ -549,10 +548,12 @@ PRODUCT_PACKAGES += \
     libDefaultFpsActor \
     libFrameRecord \
     libIMGegl \
+    libJpgEncPipe_p \
     libNoFpsActor \
     libOpenCL \
     libPVROCL \
     libPVRScopeServices \
+    libPolarrRender \
     libSonyIMX230PdafLibrary \
     libSonyIMX230PdafLibraryWrapper \
     libSonyIMX338PdafLibrary \
@@ -562,10 +563,16 @@ PRODUCT_PACKAGES += \
     libSonyIMX519PdafLibrary \
     libSonyIMX519PdafLibraryWrapper \
     libTEECommon \
+    libWaterMark \
     lib_bsscore \
-    libabfadp \
     libacdk \
     libakl \
+    libarcsoft_distortion_correction \
+    libarcsoft_dualcam_bokeh_api \
+    libarcsoft_dualcam_refocus_left \
+    libarcsoft_dualcam_refocus_preview \
+    libarcsoft_dualcam_refocus_right \
+    libarcsoft_lensstaindetection \
     libasn1c_core \
     libasn1c_mapi \
     libaudiocomponentenginec \
@@ -586,9 +593,7 @@ PRODUCT_PACKAGES += \
     libcam.pdtblgen \
     libcam.utils.sensorprovider \
     libcam.vhdr \
-    libcam3a_imem \
     libcamalgo.3dnr \
-    libcamalgo.abf \
     libcamalgo.asd \
     libcamalgo.dngop \
     libcamalgo.eis \
@@ -596,19 +601,22 @@ PRODUCT_PACKAGES += \
     libcamalgo.flicker \
     libcamalgo.fsc \
     libcamalgo.gyro \
-    libcamalgo.hdr \
     libcamalgo.ispfeature \
     libcamalgo.lmv \
     libcamalgo.lsc \
     libcamalgo.mfnr \
+    libcamalgo.n3d \
     libcamalgo.nr \
     libcamalgo.utility \
+    libcamalgo.vsf \
     libcamalgo.warp \
     libcamdrv_imem \
     libcamdrv_isp \
     libcamdrv_tuning_mgr \
     libcamdrv_twin \
+    libcamera_core_hwi \
     libcameracustom.eis \
+    libcameracustom.plugin \
     libcameracustom \
     libcares_naptr \
     libcarrierconfig \
@@ -617,10 +625,12 @@ PRODUCT_PACKAGES += \
     libcrypto-ss \
     libcurl-ss \
     libcurl_xcap_md \
+    libcvface_api \
     libdirect-coredump \
     libeffecthal.base \
     libfeature.face \
     libfeature.stereo.provider \
+    libfeature.vsdof.hal \
     libfeature_3dnr \
     libfeature_eis \
     libfeature_fsc \
@@ -635,13 +645,14 @@ PRODUCT_PACKAGES += \
     libgoodixhwfingerprint \
     libgpu_aux \
     libgralloctypes_mtk \
-    libhdrproc \
+    libgz_uree \
     libhydra \
     libifcutils_mtk \
     libimageio \
     libimageio_plat_drv \
     libimageio_plat_pipe \
     libimsg_log \
+    libispcameraca \
     libkmsetkey \
     libksensor \
     liblpcnr \
@@ -649,11 +660,14 @@ PRODUCT_PACKAGES += \
     libminiui \
     libmml \
     libmnetlink_v104 \
+    libmpbase \
+    libmsnr \
     libmtee \
     libmtk-ril \
     libmtkares \
     libmtkcam.eventcallback \
     libmtkcam.featurepipe.capture \
+    libmtkcam.featurepipe.depthmap \
     libmtkcam.featurepipe.streaming \
     libmtkcam.featurepipe.vsdof_util \
     libmtkcam.logicalmodule \
@@ -664,11 +678,18 @@ PRODUCT_PACKAGES += \
     libmtkcam_calibration_convertor \
     libmtkcam_calibration_provider \
     libmtkcam_debugutils \
-    libmtkcam_device3 \
     libmtkcam_device3_app \
+    libmtkcam_device3_hal \
+    libmtkcam_device3_hidl \
+    libmtkcam_device3_hidlutils \
+    libmtkcam_device3_utils \
+    libmtkcam_devicesessionpolicy \
+    libmtkcam_diputils \
+    libmtkcam_dpe \
     libmtkcam_exif \
     libmtkcam_fdvt \
     libmtkcam_featurepolicy \
+    libmtkcam_featureutils \
     libmtkcam_fwkutils \
     libmtkcam_grallocutils \
     libmtkcam_hwnode \
@@ -680,7 +701,6 @@ PRODUCT_PACKAGES += \
     libmtkcam_modulefactory_aaa \
     libmtkcam_modulefactory_custom \
     libmtkcam_modulefactory_drv \
-    libmtkcam_modulefactory_feature \
     libmtkcam_modulefactory_utils \
     libmtkcam_modulehelper \
     libmtkcam_pipeline \
@@ -697,6 +717,7 @@ PRODUCT_PACKAGES += \
     libmtkcam_pipelinepolicy_factory \
     libmtkcam_prerelease \
     libmtkcam_rsc \
+    libmtkcam_scenariorecorder \
     libmtkcam_stdutils \
     libmtkcam_streamutils \
     libmtkcam_synchelper \
@@ -713,12 +734,17 @@ PRODUCT_PACKAGES += \
     libmtktinyxml \
     libmtkutils \
     libneuropilot_hal_utils \
+    libocam_common \
+    liboppo_arcSoftBokehEngine_new \
+    liboppo_platform_hwi \
     libpixelflinger \
     libpq_cust \
     libpqframework \
     libpqparamparser \
     libpqpconfig \
     libratconfig \
+    libremosaic_wrapper \
+    libremosaiclib \
     librgbwlightsensor \
     librilfusion \
     libsensor_custom \
@@ -726,6 +752,7 @@ PRODUCT_PACKAGES += \
     libspeechparser_vendor \
     libssl-ss \
     libstereoinfoaccessor_vsdof \
+    libstface_fd_api \
     libstrongswan \
     libtranslator_mapi_v3.0 \
     libtranslator_utils \
@@ -738,13 +765,37 @@ PRODUCT_PACKAGES += \
     libwpfa \
     libwvaidl \
     libmtkcam_streaminfo_plugin-p1stt \
+    ov02b10_mipi_raw_IdxMgr \
+    ov02b1b_mipi_raw_IdxMgr \
+    ov13b10_mipi_raw_IdxMgr \
+    pascal_cxt_mono1_gc02m1b_IdxMgr \
+    pascal_cxt_mono_ov02b1b_IdxMgr \
+    pascal_hlt_mono_gc02m1b_IdxMgr \
+    pascal_lhyx_mono1_ov02b1b_IdxMgr \
+    pascal_shengtai_mono1_ov02b1b_IdxMgr \
+    pascal_shengtai_wide_ov8856_IdxMgr \
+    pascal_sunny_wide_ov8856_IdxMgr \
+    pascald_cxt_depth_gc02m1b_IdxMgr \
+    pascald_hlt_depth_gc02k0b_IdxMgr \
+    pascald_hlt_depth_gc02m1b_IdxMgr \
+    pascald_hlt_front_gc5035_IdxMgr \
+    pascald_hlt_front_s5k4h7_IdxMgr \
+    pascald_lhyx_depth_ov02b1b_IdxMgr \
+    pascald_qtech_main_ov13b10_IdxMgr \
+    pascald_shengtai2_front_gc5035_IdxMgr \
+    pascald_shengtai_front_gc5035_IdxMgr \
+    pascald_truly_main_ov13b10_IdxMgr \
+    pascale_hlt_macro_ov02b10_IdxMgr \
     vendor.goodix.hardware.biometrics.fingerprint@2.1 \
     vendor.mediatek.hardware.atci@1.0 \
     vendor.mediatek.hardware.audio@5.1 \
     vendor.mediatek.hardware.camera.atms@1.0 \
     vendor.mediatek.hardware.camera.bgservice@1.0 \
     vendor.mediatek.hardware.camera.bgservice@1.1 \
+    vendor.mediatek.hardware.camera.camdump@1.0 \
+    vendor.mediatek.hardware.camera.ccap@1.0 \
     vendor.mediatek.hardware.camera.frhandler@1.0 \
+    vendor.mediatek.hardware.camera.isphal@1.0 \
     vendor.mediatek.hardware.camera.lomoeffect@1.0 \
     vendor.mediatek.hardware.camera.postproc@1.0 \
     vendor.mediatek.hardware.camera.security@1.0 \
@@ -752,6 +803,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.engineermode@1.0 \
     vendor.mediatek.hardware.engineermode@1.1 \
     vendor.mediatek.hardware.engineermode@1.2 \
+    vendor.mediatek.hardware.gpu@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.1 \
     vendor.mediatek.hardware.mdmonitor@1.0 \
@@ -817,22 +869,6 @@ PRODUCT_PACKAGES += \
     vtservice_hidl \
     ipsec_mon \
     lbs_hidl_service \
-    lib3a.ccu.dm \
-    lib3a.ccu.pm \
-    libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm \
-    libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm \
-    libccu_cereus_imx486_sunny_mipi_raw.dm \
-    libccu_cereus_imx486_sunny_mipi_raw.pm \
-    libccu_cereus_ov12a10_ofilm_mipi_raw.dm \
-    libccu_cereus_ov12a10_ofilm_mipi_raw.pm \
-    libccu_cereus_s5k5e8yx_ofilm_mipi_raw.dm \
-    libccu_cereus_s5k5e8yx_ofilm_mipi_raw.pm \
-    libccu_cereus_s5k5e8yx_sunny_mipi_raw.dm \
-    libccu_cereus_s5k5e8yx_sunny_mipi_raw.pm \
-    libccu_cereus_s5k5e8yxaux_ofilm_mipi_raw.dm \
-    libccu_cereus_s5k5e8yxaux_ofilm_mipi_raw.pm \
-    libccu_cereus_s5k5e8yxaux_sunny_mipi_raw.dm \
-    libccu_cereus_s5k5e8yxaux_sunny_mipi_raw.pm \
     loghidlvendorservice \
     md_monitor \
     md_monitor_ctrl \
