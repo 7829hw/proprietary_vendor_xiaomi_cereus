@@ -10,6 +10,58 @@ soong_namespace {
 }
 
 cc_prebuilt_library_shared {
+    name: "android.hardware.graphics.mapper@4.0-impl-mediatek",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
+            ],
+            shared_libs: [
+                "libPVRMtkutils",
+                "libm",
+                "libc++",
+                "libbase",
+                "liblog",
+                "libutils",
+                "libhidlbase",
+                "libhidlmemory",
+                "libhardware",
+                "libgralloctypes",
+                "android.hardware.graphics.mapper@4.0",
+                "libc",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so",
+            ],
+            shared_libs: [
+                "libPVRMtkutils",
+                "libm",
+                "libc++",
+                "libbase",
+                "liblog",
+                "libutils",
+                "libhidlbase",
+                "libhidlmemory",
+                "libhardware",
+                "libgralloctypes",
+                "android.hardware.graphics.mapper@4.0",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "audio.primary.mt6765",
     owner: "xiaomi",
     strip: {
@@ -188,7 +240,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "gralloc.mt6765",
+    name: "gralloc.rogue",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -196,9 +248,11 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/hw/gralloc.mt6765.so",
+                "proprietary/vendor/lib/hw/gralloc.rogue.so",
             ],
             shared_libs: [
+                "libsrv_um",
+                "libPVRMtkutils",
                 "libm",
                 "libhardware",
                 "liblog",
@@ -207,6 +261,7 @@ cc_prebuilt_library_shared {
                 "libion_mtk",
                 "libgralloc_extra",
                 "libcutils",
+                "libgpud",
                 "libdrm",
                 "libsync",
                 "libc",
@@ -214,9 +269,11 @@ cc_prebuilt_library_shared {
         },
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/gralloc.mt6765.so",
+                "proprietary/vendor/lib64/hw/gralloc.rogue.so",
             ],
             shared_libs: [
+                "libsrv_um",
+                "libPVRMtkutils",
                 "libm",
                 "libhardware",
                 "liblog",
@@ -225,6 +282,7 @@ cc_prebuilt_library_shared {
                 "libion_mtk",
                 "libgralloc_extra",
                 "libcutils",
+                "libgpud",
                 "libdrm",
                 "libsync",
                 "libc",
@@ -232,6 +290,7 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
+    check_elf_files: false,
     relative_install_path: "hw",
     prefer: true,
     soc_specific: true,
@@ -418,6 +477,30 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libPVRMtkutils",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libPVRMtkutils.so",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libPVRMtkutils.so",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -1305,7 +1388,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdpframework",
+    name: "libdpframework_p",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -1313,7 +1396,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/libdpframework.so",
+                "proprietary/vendor/lib/libdpframework_p.so",
             ],
             shared_libs: [
                 "libhidlbase",
@@ -1338,7 +1421,7 @@ cc_prebuilt_library_shared {
         },
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/libdpframework.so",
+                "proprietary/vendor/lib64/libdpframework_p.so",
             ],
             shared_libs: [
                 "libhidlbase",
@@ -1428,7 +1511,6 @@ cc_prebuilt_library_shared {
                 "libsync",
                 "libnativewindow",
                 "libhidlbase",
-                "vendor.mediatek.hardware.gpu@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -1446,7 +1528,6 @@ cc_prebuilt_library_shared {
                 "libsync",
                 "libnativewindow",
                 "libhidlbase",
-                "vendor.mediatek.hardware.gpu@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -1479,11 +1560,13 @@ cc_prebuilt_library_shared {
                 "libnativewindow",
                 "libgralloc_extra",
                 "libhidlbase",
+                "libgralloctypes",
                 "android.hardware.graphics.common@1.1",
                 "android.hardware.graphics.common@1.2",
                 "android.hardware.graphics.mapper@2.0",
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -1503,11 +1586,13 @@ cc_prebuilt_library_shared {
                 "libnativewindow",
                 "libgralloc_extra",
                 "libhidlbase",
+                "libgralloctypes",
                 "android.hardware.graphics.common@1.1",
                 "android.hardware.graphics.common@1.2",
                 "android.hardware.graphics.mapper@2.0",
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -1537,7 +1622,10 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "liblog",
                 "libion",
+                "libdmabufheap",
                 "libged",
+                "libutilscallstack",
+                "android.hardware.graphics.common@1.2",
                 "libc++",
                 "libc",
                 "libm",
@@ -1554,9 +1642,59 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "liblog",
                 "libion",
+                "libdmabufheap",
                 "libged",
+                "libutilscallstack",
+                "android.hardware.graphics.common@1.2",
                 "libc++",
                 "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgralloc_metadata",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libgralloc_metadata.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.mapper@4.0",
+                "libhidlbase",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libion",
+                "libc",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libgralloc_metadata.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.mapper@4.0",
+                "libhidlbase",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libion",
+                "libc",
+                "libc++",
                 "libm",
                 "libdl",
             ],
@@ -2463,86 +2601,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libpq_cust_base",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libpq_cust_base.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libdpframework",
-                "libpq_prot",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libpq_cust_base.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libdpframework",
-                "libpq_prot",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libpq_prot",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libpq_prot.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libpq_prot.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libspeech_enh_lib",
     owner: "xiaomi",
     strip: {
@@ -2590,40 +2648,15 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib/libsrv_um.so",
             ],
-            shared_libs: [
-                "liblog",
-                "libm",
-                "libdl",
-                "libged",
-                "libcutils",
-                "libc++",
-                "libutils",
-                "libutilscallstack",
-                "libladder",
-                "libsync",
-                "libc",
-            ],
         },
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/libsrv_um.so",
             ],
-            shared_libs: [
-                "liblog",
-                "libm",
-                "libdl",
-                "libged",
-                "libcutils",
-                "libc++",
-                "libutils",
-                "libutilscallstack",
-                "libladder",
-                "libsync",
-                "libc",
-            ],
         },
     },
     compile_multilib: "both",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -2868,7 +2901,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.gpu@1.0",
+    name: "libdpframework",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -2876,15 +2909,23 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/vendor.mediatek.hardware.gpu@1.0.so",
+                "proprietary/vendor/lib/mt6765/libdpframework.so",
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
+                "libhidlmemory",
+                "vendor.mediatek.hardware.pq@2.0",
+                "libion_mtk",
+                "libgralloc_extra",
+                "libpq_prot",
                 "libutils",
+                "libion",
                 "libcutils",
+                "liblog",
+                "libsync",
+                "libhardware",
+                "libnativewindow",
+                "libutilscallstack",
                 "libc++",
                 "libc",
                 "libm",
@@ -2893,15 +2934,23 @@ cc_prebuilt_library_shared {
         },
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/vendor.mediatek.hardware.gpu@1.0.so",
+                "proprietary/vendor/lib64/mt6765/libdpframework.so",
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
+                "libhidlmemory",
+                "vendor.mediatek.hardware.pq@2.0",
+                "libion_mtk",
+                "libgralloc_extra",
+                "libpq_prot",
                 "libutils",
+                "libion",
                 "libcutils",
+                "liblog",
+                "libsync",
+                "libhardware",
+                "libnativewindow",
+                "libutilscallstack",
                 "libc++",
                 "libc",
                 "libm",
@@ -2910,6 +2959,47 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
+    relative_install_path: "mt6765",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpq_prot",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/mt6765/libpq_prot.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6765/libpq_prot.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    relative_install_path: "mt6765",
     prefer: true,
     soc_specific: true,
 }
@@ -3084,8 +3174,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -3101,8 +3189,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -3236,7 +3322,7 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libSwJpgCodec",
                 "libjpeg-alpha_vendor",
-                "libdpframework",
+                "libdpframework_p",
                 "libc++",
                 "libc",
                 "libm",
@@ -3411,7 +3497,7 @@ cc_prebuilt_library_shared {
                 "libion",
                 "libged",
                 "libion_mtk",
-                "libdpframework",
+                "libdpframework_p",
                 "libgralloc_extra",
                 "libvcodecdrv",
                 "libvcodec_utility",
@@ -3455,7 +3541,7 @@ cc_prebuilt_library_shared {
                 "libvcodecdrv",
                 "libvcodec_utility",
                 "libhardware",
-                "libdpframework",
+                "libdpframework_p",
                 "libc++",
                 "libc",
                 "libm",
@@ -3703,7 +3789,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libJpgDecPipe",
                 "libJpgEncPipe",
-                "libdpframework",
+                "libdpframework_p",
                 "libion",
                 "libc++",
                 "libc",
@@ -4461,6 +4547,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libIMGegl",
+                "libm",
                 "libc",
             ],
         },
@@ -4484,8 +4571,10 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcutils",
+                "libutils",
                 "liblog",
                 "libnativewindow",
+                "libhidlbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -4514,7 +4603,9 @@ cc_prebuilt_library_shared {
                 "libIMGegl",
                 "libsrv_um",
                 "libusc",
+                "libPVRMtkutils",
                 "libm",
+                "liblog",
                 "libgpu_aux",
                 "libgralloc_extra",
                 "libged",
@@ -4544,15 +4635,104 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libIMGegl",
                 "libsrv_um",
-                "libusc",
                 "libglslcompiler",
+                "libusc",
+                "libPVRMtkutils",
                 "libm",
+                "liblog",
                 "libgpu_aux",
                 "libgralloc_extra",
                 "libged",
                 "libgpud",
                 "libsync",
                 "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libMEOW_data",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/egl/libMEOW_data.so",
+            ],
+            shared_libs: [
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libMEOW_gift",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/egl/libMEOW_gift.so",
+            ],
+            shared_libs: [
+                "libFrameRecord",
+                "libDefaultFpsActor",
+                "libNoFpsActor",
+                "libnativewindow",
+                "libutilscallstack",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libMEOW_qt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/egl/libMEOW_qt.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libnativewindow",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
             ],
         },
     },
@@ -4896,13 +5076,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/hwcomposer.mt6765.so",
             ],
             shared_libs: [
-                "libui",
                 "libutils",
                 "libcutils",
                 "liblog",
                 "libsync",
-                "libion",
-                "libion_mtk",
                 "libdpframework",
                 "libhardware",
                 "libgralloc_extra",
@@ -4911,9 +5088,34 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libhwbinder",
                 "libhidltransport",
+                "libprocessgroup",
+                "libbase",
+                "libnativewindow",
+                "libladder",
+                "android.hardware.graphics.mapper@2.0",
+                "android.hardware.graphics.mapper@2.1",
+                "android.hardware.graphics.mapper@4.0",
+                "vendor.mediatek.hardware.composer_ext@1.0",
+                "libcomposer_ext",
+                "libgralloctypes",
+                "libpqparamparser",
+                "libmml",
+                "libdmabufheap",
+                "libxml2",
                 "libged",
                 "libpq_prot",
                 "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "vendor.mediatek.hardware.pq@2.9",
+                "vendor.mediatek.hardware.pq@2.10",
+                "vendor.mediatek.hardware.pq@2.11",
                 "libc++",
                 "libc",
                 "libm",
@@ -5230,7 +5432,7 @@ cc_prebuilt_library_shared {
                 "libion",
                 "libion_mtk",
                 "libhardware",
-                "libdpframework",
+                "libdpframework_p",
                 "libgralloc_extra",
                 "libsync",
                 "vendor.mediatek.hardware.mms@1.0",
@@ -5396,7 +5598,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.pq@2.3-impl",
+    name: "vendor.mediatek.hardware.pq@2.12-impl",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -5404,7 +5606,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so",
+                "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so",
             ],
             shared_libs: [
                 "libhidlbase",
@@ -5415,12 +5617,26 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libpq_prot",
                 "libhidlmemory",
+                "libtinyxml2-v34",
                 "vendor.mediatek.hardware.pq@2.0",
                 "vendor.mediatek.hardware.pq@2.1",
                 "vendor.mediatek.hardware.pq@2.2",
                 "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "vendor.mediatek.hardware.pq@2.9",
+                "vendor.mediatek.hardware.pq@2.10",
+                "vendor.mediatek.hardware.pq@2.11",
+                "vendor.mediatek.hardware.pq@2.12",
                 "android.hidl.allocator@1.0",
                 "android.hidl.memory@1.0",
+                "libdrm",
+                "libmml",
+                "libpqframework",
+                "libsync",
                 "libc++",
                 "libc",
                 "libm",
@@ -5449,7 +5665,9 @@ cc_prebuilt_library_shared {
                 "libsrv_um",
                 "libusc",
                 "libufwriter",
+                "libPVRMtkutils",
                 "libm",
+                "libEGL",
                 "liblog",
                 "libnativewindow",
                 "libhardware",
@@ -5906,6 +6124,60 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libDefaultFpsActor",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libDefaultFpsActor.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libFrameRecord",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libFrameRecord.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libIMGegl",
     owner: "xiaomi",
     strip: {
@@ -5918,14 +6190,43 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libsrv_um",
+                "libPVRMtkutils",
                 "libm",
                 "libsync",
                 "libged",
                 "libgralloc_extra",
                 "libhardware",
                 "libz",
+                "liblog",
                 "libgpud",
                 "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libNoFpsActor",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libNoFpsActor.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
             ],
         },
     },
@@ -5973,13 +6274,14 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libPVROCL.so",
             ],
             shared_libs: [
-                "libc++",
+                "libsrv_um",
+                "libusc",
+                "libPVRMtkutils",
                 "libm",
+                "libdl",
                 "libhardware",
                 "liblog",
-                "libdl",
-                "libcutils",
-                "libz",
+                "libc++",
                 "libgpud",
                 "libsync",
                 "libc",
@@ -6276,7 +6578,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_ulog",
                 "libcam.iopipe",
-                "libdpframework",
+                "libdpframework_p",
                 "libgralloc_extra",
                 "libcameracustom",
                 "libmtkcam_tuning_utils",
@@ -6335,7 +6637,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_sysutils",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_p",
                 "libcam.feature_utils",
                 "libmtkcam_tuning_utils",
                 "libhidlbase",
@@ -6662,7 +6964,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_metadata",
                 "libmtkcam_metastore",
-                "libdpframework",
+                "libdpframework_p",
                 "libcam.iopipe",
                 "libmtkcam_exif",
                 "libmtkcam_modulehelper",
@@ -7012,7 +7314,7 @@ cc_prebuilt_library_shared {
                 "libcamdrv_isp",
                 "libcamdrv_imem",
                 "libhardware",
-                "libdpframework",
+                "libdpframework_p",
                 "libJpgEncPipe",
                 "libmtkcam_ulog",
                 "libc++",
@@ -7951,6 +8253,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcomposer_ext",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcomposer_ext.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libhidlbase",
+                "libutils",
+                "vendor.mediatek.hardware.composer_ext@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libcrypto-ss",
     owner: "xiaomi",
     strip: {
@@ -8111,7 +8441,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_ulog",
                 "libmtkcam_stdutils",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_p",
                 "libmtkcam_imgbuf",
                 "libmtkcam_fdvt",
                 "libcamalgo.fdft",
@@ -8567,15 +8897,48 @@ cc_prebuilt_library_shared {
                 "libsync",
                 "libgpud",
                 "libhidlbase",
+                "libgralloctypes",
                 "android.hardware.graphics.common@1.0",
                 "android.hardware.graphics.common@1.1",
                 "android.hardware.graphics.common@1.2",
                 "android.hardware.graphics.mapper@2.0",
                 "android.hardware.graphics.mapper@2.1",
                 "android.hardware.graphics.mapper@3.0",
+                "android.hardware.graphics.mapper@4.0",
                 "vendor.mediatek.hardware.mms@1.5",
                 "libc++",
                 "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgralloctypes_mtk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libgralloctypes_mtk.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.mapper@4.0",
+                "libhidlbase",
+                "libhardware",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libion",
+                "libc",
+                "libc++",
                 "libm",
                 "libdl",
             ],
@@ -8720,7 +9083,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libc++",
-                "libdpframework",
+                "libdpframework_p",
                 "libutils",
                 "libcamdrv_isp",
                 "libcamdrv_imem",
@@ -8877,29 +9240,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libmemtrack_GL",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libmemtrack_GL.so",
-            ],
-            shared_libs: [
-                "libsrv_um",
-                "liblog",
-                "libc",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libmfllcore",
     owner: "xiaomi",
     strip: {
@@ -8939,7 +9279,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libmmprofile",
+    name: "libminiui",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -8947,11 +9287,43 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/libmmprofile.so",
+                "proprietary/vendor/lib64/libminiui.so",
+            ],
+            shared_libs: [
+                "libpixelflinger",
+                "libpng",
+                "libutils",
+                "liblog",
+                "libcutils",
+                "libdrm",
+                "libbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmml",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmml.so",
             ],
             shared_libs: [
                 "libcutils",
                 "liblog",
+                "libutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -9143,7 +9515,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_imgbuf",
                 "libmtkcam_ulog",
                 "libcam.iopipe",
-                "libdpframework",
+                "libdpframework_p",
                 "libgralloc_extra",
                 "libcameracustom",
                 "libmtkcam_tuning_utils",
@@ -9204,7 +9576,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_ulog",
                 "libcam.iopipe",
                 "libmtkcam_rsc",
-                "libdpframework",
+                "libdpframework_p",
                 "libgralloc_extra",
                 "libfeature.face",
                 "libcameracustom",
@@ -9263,7 +9635,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_modulehelper",
                 "libion",
                 "libion_mtk",
-                "libdpframework",
+                "libdpframework_p",
                 "libc++",
                 "libc",
                 "libm",
@@ -9409,7 +9781,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_tuning_utils",
                 "libcam.iopipe",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_p",
                 "libmtkcam.featurepipe.vsdof_util",
                 "libfeature.stereo.provider",
                 "liblpcnr",
@@ -9456,7 +9828,7 @@ cc_prebuilt_library_shared {
                 "libmtkcam_tuning_utils",
                 "libcam.iopipe",
                 "libcameracustom",
-                "libdpframework",
+                "libdpframework_p",
                 "libmtkcam.featurepipe.vsdof_util",
                 "libfeature.stereo.provider",
                 "libc++",
@@ -9869,7 +10241,7 @@ cc_prebuilt_library_shared {
                 "libcamalgo.fdft",
                 "libfeature.face",
                 "libcamalgo.fsc",
-                "libdpframework",
+                "libdpframework_p",
                 "libmtkcam_tuning_utils",
                 "libmtkcam.featurepipe.streaming",
                 "libmtkcam.featurepipe.capture",
@@ -11283,6 +11655,33 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libpixelflinger",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpixelflinger.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libpowerhal",
     owner: "xiaomi",
     strip: {
@@ -11310,6 +11709,119 @@ cc_prebuilt_library_shared {
                 "android.hardware.power@1.3",
                 "vendor.mediatek.hardware.power@2.0",
                 "vendor.mediatek.hardware.netdagent@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpq_cust",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpq_cust.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libdpframework",
+                "libpq_prot",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpqframework",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqframework.so",
+            ],
+            shared_libs: [
+                "libgralloc_extra",
+                "libhardware",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpqparamparser",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqparamparser.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libhardware",
+                "libhidlbase",
+                "libgralloc_extra",
+                "libhidlmemory",
+                "vendor.mediatek.hardware.pq@2.12",
+                "libmml",
+                "libdmabufheap",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libpqpconfig",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libpqpconfig.so",
+            ],
+            shared_libs: [
                 "libc++",
                 "libc",
                 "libm",
@@ -11596,27 +12108,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libtqvalidate",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libtqvalidate.so",
-            ],
-            shared_libs: [
-                "libc",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libtranslator_mapi_v3.0",
     owner: "xiaomi",
     strip: {
@@ -11695,7 +12186,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "liblog",
                 "libbase",
-                "libunwindstack-v29",
+                "libunwindstack",
                 "libc++",
                 "libc",
                 "libm",
@@ -11940,7 +12431,7 @@ cc_prebuilt_library_shared {
                 "libcrypto",
                 "libcutils",
                 "liblog",
-                "libprotobuf-cpp-lite-3.9.1",
+                "libprotobuf-cpp-lite-3.9.1-vendorcompat",
                 "libutils",
                 "libc++",
                 "libc",
@@ -12301,6 +12792,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.composer_ext@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.mediatek.hardware.engineermode@1.0",
     owner: "xiaomi",
     strip: {
@@ -12469,6 +12988,63 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libhidltransport",
                 "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mmagent@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.mmagent@1.1",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.mmagent@1.0",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -13180,8 +13756,123 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "vendor.mediatek.hardware.pq@2.0",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.10",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.10.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "vendor.mediatek.hardware.pq@2.9",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.11",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.11.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.10",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "vendor.mediatek.hardware.pq@2.9",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.12",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.12.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.10",
+                "vendor.mediatek.hardware.pq@2.11",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "vendor.mediatek.hardware.pq@2.9",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -13212,8 +13903,6 @@ cc_prebuilt_library_shared {
                 "vendor.mediatek.hardware.pq@2.0",
                 "vendor.mediatek.hardware.pq@2.1",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -13245,8 +13934,213 @@ cc_prebuilt_library_shared {
                 "vendor.mediatek.hardware.pq@2.1",
                 "vendor.mediatek.hardware.pq@2.2",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.4",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.4.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.5",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.5.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.6",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.6.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.7",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.7.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.8",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.8.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.pq@2.9",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.mediatek.hardware.pq@2.9.so",
+            ],
+            shared_libs: [
+                "vendor.mediatek.hardware.pq@2.0",
+                "vendor.mediatek.hardware.pq@2.1",
+                "vendor.mediatek.hardware.pq@2.2",
+                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.4",
+                "vendor.mediatek.hardware.pq@2.5",
+                "vendor.mediatek.hardware.pq@2.6",
+                "vendor.mediatek.hardware.pq@2.7",
+                "vendor.mediatek.hardware.pq@2.8",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -13289,15 +14183,6 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "64",
     prefer: true,
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
-    name: "android.hardware.gpu@1.0-service.xml",
-    owner: "xiaomi",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.gpu@1.0-service.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
     soc_specific: true,
 }
 
@@ -13834,6 +14719,38 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
+    name: "android.hardware.graphics.allocator@4.0-service-mediatek",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek",
+            ],
+            shared_libs: [
+                "libPVRMtkutils",
+                "libc++",
+                "libbase",
+                "liblog",
+                "libutils",
+                "libhardware",
+                "libhidlbase",
+                "libhidlmemory",
+                "libgralloctypes",
+                "android.hardware.graphics.allocator@4.0",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
     name: "android.hardware.sensors@2.0-service-mediatek",
     owner: "xiaomi",
     target: {
@@ -13854,39 +14771,6 @@ cc_prebuilt_binary {
                 "android.hardware.sensors@2.0",
                 "libfmq",
                 "libpower",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.usb@1.1-service-mediatek",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.usb@1.1-service-mediatek",
-            ],
-            shared_libs: [
-                "libbase",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libhardware",
-                "android.hardware.usb@1.0",
-                "android.hardware.usb@1.1",
-                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -14003,40 +14887,6 @@ cc_prebuilt_binary {
                 "liblog",
                 "libc++",
                 "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.mediatek.hardware.gpu@1.0-service",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.mediatek.hardware.gpu@1.0-service",
-            ],
-            shared_libs: [
-                "libbase",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "vendor.mediatek.hardware.gpu@1.0",
-                "libged",
-                "libui",
-                "libc",
-                "libgralloc_extra",
-                "libc++",
                 "libm",
                 "libdl",
             ],
@@ -14234,7 +15084,7 @@ cc_prebuilt_binary {
                 "liblog",
                 "libutils",
                 "libhardware",
-                "vendor.mediatek.hardware.pq@2.3",
+                "vendor.mediatek.hardware.pq@2.12",
                 "libc++",
                 "libc",
                 "libm",
@@ -15167,4 +16017,32 @@ cc_prebuilt_binary {
     },
     prefer: true,
     soc_specific: true,
+}
+
+install_symlink {
+    name: "vendor_lib_libdpframework_so",
+    soc_specific: true,
+    installed_location: "lib/libdpframework.so",
+    symlink_target: "/vendor/lib/mt6765/libdpframework.so",
+}
+
+install_symlink {
+    name: "vendor_lib_libpq_prot_so",
+    soc_specific: true,
+    installed_location: "lib/libpq_prot.so",
+    symlink_target: "/vendor/lib/mt6765/libpq_prot.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libdpframework_so",
+    soc_specific: true,
+    installed_location: "lib64/libdpframework.so",
+    symlink_target: "/vendor/lib64/mt6765/libdpframework.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libpq_prot_so",
+    soc_specific: true,
+    installed_location: "lib64/libpq_prot.so",
+    symlink_target: "/vendor/lib64/mt6765/libpq_prot.so",
 }

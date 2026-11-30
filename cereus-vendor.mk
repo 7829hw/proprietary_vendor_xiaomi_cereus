@@ -129,8 +129,8 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.gnss@2.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss@2.0-service-mediatek.rc \
+    vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.sensors@2.0-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors@2.0-service-mediatek.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.usb@1.1-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb@1.1-service-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/atci_service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/atci_service.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/atcid.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/atcid.rc \
@@ -173,7 +173,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/muxreport.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/muxreport.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/netdagent.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/netdagent.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/nvram_daemon.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/nvram_daemon.rc \
-    vendor/xiaomi/cereus/proprietary/vendor/etc/init/vendor.mediatek.hardware.gpu@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.gpu@1.0-service.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/vendor.mediatek.hardware.log@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.log@1.0-service.rc \
     vendor/xiaomi/cereus/proprietary/vendor/etc/init/vendor.mediatek.hardware.mms@1.5-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mms@1.5-service.rc \
@@ -384,6 +383,7 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/mt6631_fm_v1_coeff.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/mt6631_fm_v1_coeff.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/mt6631_fm_v1_patch.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/mt6631_fm_v1_patch.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/rgx.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/rgx.fw \
+    vendor/xiaomi/cereus/proprietary/vendor/firmware/rgx.sh:$(TARGET_COPY_OUT_VENDOR)/firmware/rgx.sh \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_patch_mcu_1_1_hdr.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_ram_bt_1_1_hdr.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_ram_mcu_1_1_hdr.bin \
@@ -396,14 +396,16 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.mapper@4.0-impl-mediatek \
     audio.primary.mt6765 \
     audio.r_submix.mt6765 \
     audio.usb.mt6765 \
-    gralloc.mt6765 \
+    gralloc.rogue \
     vendor.mediatek.hardware.videotelephony@1.0-impl \
     libJpgEncPipe \
     libMtkOmxCore \
     libMtkSpeechEnh \
+    libPVRMtkutils \
     lib_iir \
     lib_speech_enh \
     libaudio_param_parser-vnd \
@@ -424,11 +426,12 @@ PRODUCT_PACKAGES += \
     libccci_util \
     libcustom_nvram \
     libcvsd_mtk \
-    libdpframework \
+    libdpframework_p \
     libfile_op \
     libged \
     libgpud \
     libgralloc_extra \
+    libgralloc_metadata \
     libhevce_sb.ca7.android \
     libhwm \
     libion_mtk \
@@ -451,8 +454,6 @@ PRODUCT_PACKAGES += \
     libnvram_platform \
     libnvram_sec \
     libpowerhalwrap_vendor \
-    libpq_cust_base \
-    libpq_prot \
     libspeech_enh_lib \
     libsrv_um \
     libstagefrighthw \
@@ -461,7 +462,8 @@ PRODUCT_PACKAGES += \
     libvcodec_oal \
     libvcodec_utility \
     libverno \
-    vendor.mediatek.hardware.gpu@1.0 \
+    libdpframework \
+    libpq_prot \
     vendor.mediatek.hardware.mtkcodecservice@1.1 \
     vendor.mediatek.hardware.power@2.0 \
     vendor.mediatek.hardware.power@2.1 \
@@ -518,6 +520,9 @@ PRODUCT_PACKAGES += \
     libGLES_meow \
     libGLESv1_CM_mtk \
     libGLESv2_mtk \
+    libMEOW_data \
+    libMEOW_gift \
+    libMEOW_qt \
     libMEOW_trace \
     android.hardware.bluetooth@1.0-impl-mediatek \
     android.hardware.camera.provider@2.4-impl-mediatek \
@@ -543,7 +548,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mtkpower@1.0-impl \
     vendor.mediatek.hardware.nvram@1.1-impl \
     vendor.mediatek.hardware.power@2.1-impl \
-    vendor.mediatek.hardware.pq@2.3-impl \
+    vendor.mediatek.hardware.pq@2.12-impl \
     vulkan.mt6765 \
     lbs_hidl_service-impl \
     lib3a.ae.core \
@@ -560,7 +565,10 @@ PRODUCT_PACKAGES += \
     lib3a.log \
     lib3a.n3d3a \
     libBnMtkCodec \
+    libDefaultFpsActor \
+    libFrameRecord \
     libIMGegl \
+    libNoFpsActor \
     libOpenCL \
     libPVROCL \
     libPVRScopeServices \
@@ -626,6 +634,7 @@ PRODUCT_PACKAGES += \
     libcares_naptr \
     libcarrierconfig \
     libcharon-ss \
+    libcomposer_ext \
     libcrypto-ss \
     libcurl-ss \
     libcurl_xcap_md \
@@ -646,6 +655,7 @@ PRODUCT_PACKAGES += \
     libglslcompiler \
     libgoodixhwfingerprint \
     libgpu_aux \
+    libgralloctypes_mtk \
     libhdrproc \
     libhydra \
     libifcutils_mtk \
@@ -656,9 +666,9 @@ PRODUCT_PACKAGES += \
     libkmsetkey \
     libksensor \
     liblpcnr \
-    libmemtrack_GL \
     libmfllcore \
-    libmmprofile \
+    libminiui \
+    libmml \
     libmnetlink_v104 \
     libmtee \
     libmtk-ril \
@@ -726,7 +736,12 @@ PRODUCT_PACKAGES += \
     libmtkutils \
     libneuropilot_hal_utils \
     libperfctl_vendor \
+    libpixelflinger \
     libpowerhal \
+    libpq_cust \
+    libpqframework \
+    libpqparamparser \
+    libpqpconfig \
     libratconfig \
     librgbwlightsensor \
     librilfusion \
@@ -736,7 +751,6 @@ PRODUCT_PACKAGES += \
     libssl-ss \
     libstereoinfoaccessor_vsdof \
     libstrongswan \
-    libtqvalidate \
     libtranslator_mapi_v3.0 \
     libtranslator_utils \
     libudf \
@@ -760,12 +774,15 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.camera.lomoeffect@1.0 \
     vendor.mediatek.hardware.camera.postproc@1.0 \
     vendor.mediatek.hardware.camera.security@1.0 \
+    vendor.mediatek.hardware.composer_ext@1.0 \
     vendor.mediatek.hardware.engineermode@1.0 \
     vendor.mediatek.hardware.engineermode@1.1 \
     vendor.mediatek.hardware.engineermode@1.2 \
     vendor.mediatek.hardware.keymaster_attestation@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.1 \
     vendor.mediatek.hardware.mdmonitor@1.0 \
+    vendor.mediatek.hardware.mmagent@1.0 \
+    vendor.mediatek.hardware.mmagent@1.1 \
     vendor.mediatek.hardware.mms@1.0 \
     vendor.mediatek.hardware.mms@1.1 \
     vendor.mediatek.hardware.mms@1.2 \
@@ -786,10 +803,18 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.nvram@1.1 \
     vendor.mediatek.hardware.power@1.1 \
     vendor.mediatek.hardware.pq@2.1 \
+    vendor.mediatek.hardware.pq@2.10 \
+    vendor.mediatek.hardware.pq@2.11 \
+    vendor.mediatek.hardware.pq@2.12 \
     vendor.mediatek.hardware.pq@2.2 \
     vendor.mediatek.hardware.pq@2.3 \
+    vendor.mediatek.hardware.pq@2.4 \
+    vendor.mediatek.hardware.pq@2.5 \
+    vendor.mediatek.hardware.pq@2.6 \
+    vendor.mediatek.hardware.pq@2.7 \
+    vendor.mediatek.hardware.pq@2.8 \
+    vendor.mediatek.hardware.pq@2.9 \
     vendor.microtrust.hardware.capi@2.0 \
-    android.hardware.gpu@1.0-service.xml \
     atci_service \
     atcid \
     audiocmdservice_atci \
@@ -808,12 +833,11 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-service-mediatek \
     android.hardware.drm-service.widevine \
     android.hardware.gnss@2.0-service-mediatek \
+    android.hardware.graphics.allocator@4.0-service-mediatek \
     android.hardware.sensors@2.0-service-mediatek \
-    android.hardware.usb@1.1-service-mediatek \
     android.hardware.wifi@1.0-service-lazy-mediatek \
     camerahalserver \
     mtkfusionrild \
-    vendor.mediatek.hardware.gpu@1.0-service \
     vendor.mediatek.hardware.keymaster_attestation@1.1-service \
     vendor.mediatek.hardware.log@1.0-service \
     vendor.mediatek.hardware.mms@1.5-service \
@@ -863,3 +887,9 @@ PRODUCT_PACKAGES += \
     wfca \
     wmt_launcher \
     wmt_loader
+
+PRODUCT_PACKAGES += \
+    vendor_lib_libdpframework_so \
+    vendor_lib_libpq_prot_so \
+    vendor_lib64_libdpframework_so \
+    vendor_lib64_libpq_prot_so
