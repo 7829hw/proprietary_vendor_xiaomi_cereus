@@ -2744,32 +2744,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libDR",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libDR.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libHEVCdec_sa.ca7.android",
     owner: "xiaomi",
     strip: {
@@ -3327,31 +3301,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libgeofence",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libgeofence.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libdl",
-                "libc",
-                "libm",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libh264dec_customize",
     owner: "xiaomi",
     strip: {
@@ -3510,30 +3459,6 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "32",
     check_elf_files: false,
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libmnl_mtk",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libmnl_mtk.so",
-            ],
-            shared_libs: [
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "32",
     prefer: true,
     soc_specific: true,
 }
@@ -4617,7 +4542,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "android.hardware.gnss@2.0-impl-mediatek",
+    name: "android.hardware.gnss-impl-mediatek",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -4625,19 +4550,16 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/android.hardware.gnss@2.0-impl-mediatek.so",
+                "proprietary/vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so",
             ],
             shared_libs: [
-                "liblog",
+                "libbase",
+                "libbinder_ndk",
                 "libhidlbase",
-                "libhidltransport",
                 "libutils",
-                "android.hardware.gnss@1.0",
-                "android.hardware.gnss@1.1",
-                "android.hardware.gnss@2.0",
-                "android.hardware.gnss.measurement_corrections@1.0",
-                "android.hardware.gnss.visibility_control@1.0",
+                "liblog",
                 "libhardware",
+                "android.hardware.gnss-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -4652,7 +4574,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "flp.default",
+    name: "android.hardware.gnss@2.1-impl-mediatek",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -4660,11 +4582,20 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/flp.default.so",
+                "proprietary/vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so",
             ],
             shared_libs: [
                 "liblog",
-                "libcutils",
+                "libhidlbase",
+                "libhidltransport",
+                "libutils",
+                "android.hardware.gnss@1.0",
+                "android.hardware.gnss@1.1",
+                "android.hardware.gnss@2.0",
+                "android.hardware.gnss@2.1",
+                "android.hardware.gnss.measurement_corrections@1.0",
+                "android.hardware.gnss.measurement_corrections@1.1",
+                "android.hardware.gnss.visibility_control@1.0",
                 "libhardware",
                 "libc++",
                 "libc",
@@ -5677,6 +5608,32 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "lib3a.log",
                 "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libDR",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libDR.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -9318,6 +9275,31 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libmnetlink_v104.so",
             ],
             shared_libs: [
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmnl_mtk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmnl_mtk.so",
+            ],
+            shared_libs: [
+                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -15297,6 +15279,33 @@ cc_prebuilt_library_shared {
 }
 
 prebuilt_etc_xml {
+    name: "gnss-mtk.xml",
+    owner: "xiaomi",
+    src: "proprietary/vendor/etc/vintf/manifest/gnss-mtk.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "gnss@2.1-service.xml",
+    owner: "xiaomi",
+    src: "proprietary/vendor/etc/vintf/manifest/gnss@2.1-service.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "lbs_hidl_service@1.0.xml",
+    owner: "xiaomi",
+    src: "proprietary/vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
     name: "manifest_media_c2_V1_2_default.xml",
     owner: "xiaomi",
     src: "proprietary/vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml",
@@ -15699,23 +15708,29 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "android.hardware.gnss@2.0-service-mediatek",
+    name: "android.hardware.gnss-service.mediatek",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.gnss@2.0-service-mediatek",
+                "proprietary/vendor/bin/hw/android.hardware.gnss-service.mediatek",
             ],
             shared_libs: [
-                "liblog",
-                "libcutils",
                 "libbase",
-                "libutils",
-                "libhardware",
-                "libbinder",
+                "libbinder_ndk",
                 "libhidlbase",
-                "libhidltransport",
+                "libutils",
+                "liblog",
+                "libhardware",
+                "android.hardware.gnss@2.1",
                 "android.hardware.gnss@2.0",
+                "android.hardware.gnss@1.1",
+                "android.hardware.gnss@1.0",
+                "android.hardware.gnss.measurement_corrections@1.1",
+                "android.hardware.gnss.measurement_corrections@1.0",
+                "android.hardware.gnss.visibility_control@1.0",
+                "android.hardware.gnss-V1-ndk",
+                "android.hardware.gnss-impl-mediatek",
                 "libc++",
                 "libc",
                 "libm",
@@ -16322,14 +16337,12 @@ cc_prebuilt_binary {
     name: "mnld",
     owner: "xiaomi",
     target: {
-        android_arm: {
+        android_arm64: {
             srcs: [
                 "proprietary/vendor/bin/mnld",
             ],
             shared_libs: [
-                "libshim_sensors",
                 "libmnl_mtk",
-                "libgeofence",
                 "libcurl",
                 "libcutils",
                 "libnvram",
@@ -16345,7 +16358,7 @@ cc_prebuilt_binary {
                 "android.hardware.sensors@1.0",
                 "libhidlbase",
                 "libhidltransport",
-                "libsensorndkbridge",
+                "android.hardware.sensors@1.0-convert-shared",
                 "libc++",
                 "libc",
                 "libm",
@@ -16353,7 +16366,7 @@ cc_prebuilt_binary {
             ],
         },
     },
-    compile_multilib: "32",
+    compile_multilib: "64",
     strip: {
         none: true,
     },
@@ -16365,7 +16378,7 @@ cc_prebuilt_binary {
     name: "mtk_agpsd",
     owner: "xiaomi",
     target: {
-        android_arm: {
+        android_arm64: {
             srcs: [
                 "proprietary/vendor/bin/mtk_agpsd",
             ],
@@ -16374,6 +16387,9 @@ cc_prebuilt_binary {
                 "liblog",
                 "libutils",
                 "libandroid_net",
+                "libcrypto",
+                "libexpat",
+                "libssl",
                 "libc++",
                 "libc",
                 "libm",
@@ -16381,7 +16397,7 @@ cc_prebuilt_binary {
             ],
         },
     },
-    compile_multilib: "32",
+    compile_multilib: "64",
     strip: {
         none: true,
     },
