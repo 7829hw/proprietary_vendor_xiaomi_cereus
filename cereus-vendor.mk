@@ -414,6 +414,7 @@ PRODUCT_PACKAGES += \
     libccci_util \
     libcustom_nvram \
     libcvsd_mtk \
+    libdpframework \
     libdpframework_p \
     libfile_op \
     libged \
@@ -441,6 +442,8 @@ PRODUCT_PACKAGES += \
     libnvram_daemon_callback \
     libnvram_platform \
     libnvram_sec \
+    libpq_prot \
+    libpq_prot_p \
     libspeech_enh_lib \
     libsrv_um \
     libstagefrighthw \
@@ -449,8 +452,6 @@ PRODUCT_PACKAGES += \
     libvcodec_oal \
     libvcodec_utility \
     libverno \
-    libdpframework \
-    libpq_prot \
     vendor.mediatek.hardware.mtkcodecservice@1.1 \
     vendor.mediatek.hardware.power@2.0 \
     vendor.mediatek.hardware.pq@2.0 \
@@ -739,6 +740,7 @@ PRODUCT_PACKAGES += \
     liboppo_platform_hwi \
     libpixelflinger \
     libpq_cust \
+    libpq_prot_moto \
     libpqframework \
     libpqparamparser \
     libpqpconfig \
@@ -892,9 +894,3 @@ PRODUCT_PACKAGES += \
     wfca \
     wmt_launcher \
     wmt_loader
-
-PRODUCT_PACKAGES += \
-    vendor_lib_libdpframework_so \
-    vendor_lib_libpq_prot_so \
-    vendor_lib64_libdpframework_so \
-    vendor_lib64_libpq_prot_so
