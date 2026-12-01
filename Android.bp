@@ -6782,6 +6782,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcam.hal3a.v3.so",
             ],
             shared_libs: [
+                "libcamcust_cereus",
                 "lib3a.n3d3a",
                 "lib3a.ccudrv",
                 "lib3a.ccuif",
