@@ -8551,6 +8551,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libfeatureiodrv_mem.so",
             ],
             shared_libs: [
+                "libcamcust_cereus",
                 "liblog",
                 "libcutils",
                 "libutils",
