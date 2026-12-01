@@ -6,6 +6,7 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/xiaomi/cereus
 
 PRODUCT_COPY_FILES += \
+    vendor/xiaomi/cereus/proprietary/system_ext/etc/init/init.vtservice.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.vtservice.rc \
     vendor/xiaomi/cereus/proprietary/vendor/data/misc/ProjectConfig.mk:$(TARGET_COPY_OUT_VENDOR)/data/misc/ProjectConfig.mk \
     vendor/xiaomi/cereus/proprietary/vendor/data/misc/pdc.txt:$(TARGET_COPY_OUT_VENDOR)/data/misc/pdc.txt \
     vendor/xiaomi/cereus/proprietary/vendor/etc/.tp/.ht120.mtc:$(TARGET_COPY_OUT_VENDOR)/etc/.tp/.ht120.mtc \
@@ -428,7 +429,6 @@ PRODUCT_PACKAGES += \
     audio.r_submix.mt6765 \
     audio.usb.mt6765 \
     gralloc.rogue \
-    vendor.mediatek.hardware.videotelephony@1.0-impl \
     libMtkSpeechEnh \
     libPVRMtkutils \
     lib_iir \
@@ -484,7 +484,6 @@ PRODUCT_PACKAGES += \
     libpq_prot \
     vendor.mediatek.hardware.power@2.0 \
     vendor.mediatek.hardware.pq@2.0 \
-    vendor.mediatek.hardware.videotelephony@1.0 \
     libHEVCdec_sa.ca7.android \
     libcodec2_hidl@1.0-v31 \
     libcodec2_hidl@1.1-v31 \
@@ -562,6 +561,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mms@1.6-impl \
     vendor.mediatek.hardware.nvram@1.1-impl \
     vendor.mediatek.hardware.pq@2.12-impl \
+    vendor.mediatek.hardware.videotelephony@1.0-impl \
     vulkan.mt6765 \
     lbs_hidl_service-impl \
     lib3a.ae.core \
@@ -880,6 +880,22 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.pq@2.7 \
     vendor.mediatek.hardware.pq@2.8 \
     vendor.mediatek.hardware.pq@2.9 \
+    vendor.mediatek.hardware.videotelephony@1.0_vendor \
+    libcomutils \
+    libimsma \
+    libimsma_adapt \
+    libimsma_rtp \
+    libimsma_socketwrapper \
+    libmtk_vt_service \
+    libmtk_vt_wrapper \
+    libsignal \
+    libsink-mtk \
+    libsource \
+    libvcodec_cap \
+    libvcodec_capenc \
+    libvt_avsync \
+    vendor.mediatek.hardware.videotelephony-V1-ndk \
+    vendor.mediatek.hardware.videotelephony@1.0 \
     gnss-mtk.xml \
     gnss@2.1-service.xml \
     lbs_hidl_service@1.0.xml \
@@ -934,7 +950,8 @@ PRODUCT_PACKAGES += \
     volte_ua \
     wfca \
     wmt_launcher \
-    wmt_loader
+    wmt_loader \
+    vtservice
 
 PRODUCT_PACKAGES += \
     vendor_lib_libdpframework_so \
