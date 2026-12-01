@@ -9358,39 +9358,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libmtee",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libmtee.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libhidlbase",
-                "libhwbinder",
-                "libimsg_log",
-                "vendor.microtrust.hardware.capi@2.0",
-                "libhidlmemory",
-                "android.hidl.memory@1.0",
-                "android.hidl.allocator@1.0",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libmtk-ril",
     owner: "xiaomi",
     strip: {
@@ -15248,36 +15215,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "vendor.microtrust.hardware.capi@2.0",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.microtrust.hardware.capi@2.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
 prebuilt_etc_xml {
     name: "gnss-mtk.xml",
     owner: "xiaomi",
@@ -16086,41 +16023,6 @@ cc_prebuilt_binary {
                 "libutils",
                 "libhardware",
                 "vendor.mediatek.hardware.pq@2.12",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.microtrust.hardware.capi@2.0-service",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.microtrust.hardware.capi@2.0-service",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "libhidlbase",
-                "libhidltransport",
-                "libhidlmemory",
-                "android.hidl.memory@1.0",
-                "vendor.microtrust.hardware.capi@2.0",
-                "libimsg_log",
-                "liblog",
-                "libhwbinder",
                 "libc++",
                 "libc",
                 "libm",
