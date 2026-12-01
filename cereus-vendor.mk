@@ -928,6 +928,12 @@ PRODUCT_PACKAGES += \
     vtservice_hidl \
     ipsec_mon \
     lbs_hidl_service \
+    lib3a.ccu.dm \
+    lib3a.ccu.pm \
+    libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm \
+    libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm \
+    libccu_cereus_ov12a10_ofilm_mipi_raw.dm \
+    libccu_cereus_ov12a10_ofilm_mipi_raw.pm \
     loghidlvendorservice \
     md_monitor \
     md_monitor_ctrl \

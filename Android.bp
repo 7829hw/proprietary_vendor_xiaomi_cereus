@@ -16598,6 +16598,54 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
+sh_binary {
+    name: "lib3a.ccu.dm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/lib3a.ccu.dm",
+    filename: "lib3a.ccu.dm",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "lib3a.ccu.pm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/lib3a.ccu.pm",
+    filename: "lib3a.ccu.pm",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm",
+    filename: "libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm",
+    filename: "libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "libccu_cereus_ov12a10_ofilm_mipi_raw.dm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/libccu_cereus_ov12a10_ofilm_mipi_raw.dm",
+    filename: "libccu_cereus_ov12a10_ofilm_mipi_raw.dm",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "libccu_cereus_ov12a10_ofilm_mipi_raw.pm",
+    owner: "xiaomi",
+    src: "proprietary/vendor/bin/libccu_cereus_ov12a10_ofilm_mipi_raw.pm",
+    filename: "libccu_cereus_ov12a10_ofilm_mipi_raw.pm",
+    soc_specific: true,
+}
+
 cc_prebuilt_binary {
     name: "loghidlvendorservice",
     owner: "xiaomi",
