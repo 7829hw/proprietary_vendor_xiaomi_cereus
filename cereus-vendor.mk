@@ -396,23 +396,14 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 
 PRODUCT_PACKAGES += \
-    libEGL_mtk \
-    libGLES_meow \
-    libGLESv1_CM_mtk \
-    libGLESv2_mtk \
-    libMEOW_trace \
     audio.primary.mt6765 \
     audio.r_submix.mt6765 \
     audio.usb.mt6765 \
     gralloc.mt6765 \
     vendor.mediatek.hardware.videotelephony@1.0-impl \
-    vulkan.mt6765 \
-    libIMGegl \
     libJpgEncPipe \
     libMtkOmxCore \
     libMtkSpeechEnh \
-    libOpenCL \
-    libPVROCL \
     lib_iir \
     lib_speech_enh \
     libaudio_param_parser-vnd \
@@ -436,8 +427,6 @@ PRODUCT_PACKAGES += \
     libdpframework \
     libfile_op \
     libged \
-    libglslcompiler \
-    libgpu_aux \
     libgpud \
     libgralloc_extra \
     libhevce_sb.ca7.android \
@@ -469,18 +458,10 @@ PRODUCT_PACKAGES += \
     libstagefrighthw \
     libsysenv \
     libthha \
-    libufwriter \
-    libusc \
     libvcodec_oal \
     libvcodec_utility \
     libverno \
     vendor.mediatek.hardware.gpu@1.0 \
-    vendor.mediatek.hardware.mms@1.0 \
-    vendor.mediatek.hardware.mms@1.1 \
-    vendor.mediatek.hardware.mms@1.2 \
-    vendor.mediatek.hardware.mms@1.3 \
-    vendor.mediatek.hardware.mms@1.4 \
-    vendor.mediatek.hardware.mms@1.5 \
     vendor.mediatek.hardware.mtkcodecservice@1.1 \
     vendor.mediatek.hardware.power@2.0 \
     vendor.mediatek.hardware.power@2.1 \
@@ -533,6 +514,11 @@ PRODUCT_PACKAGES += \
     cereus_s5k5e8yxaux_sunny_mipi_raw_IdxMgr \
     cereus_s5k5e8yxaux_sunny_mipi_raw_tuning \
     com.fingerprints.extension@1.0 \
+    libEGL_mtk \
+    libGLES_meow \
+    libGLESv1_CM_mtk \
+    libGLESv2_mtk \
+    libMEOW_trace \
     android.hardware.bluetooth@1.0-impl-mediatek \
     android.hardware.camera.provider@2.4-impl-mediatek \
     android.hardware.gnss@2.0-impl-mediatek \
@@ -558,6 +544,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.nvram@1.1-impl \
     vendor.mediatek.hardware.power@2.1-impl \
     vendor.mediatek.hardware.pq@2.3-impl \
+    vulkan.mt6765 \
     lbs_hidl_service-impl \
     lib3a.ae.core \
     lib3a.ae \
@@ -573,6 +560,9 @@ PRODUCT_PACKAGES += \
     lib3a.log \
     lib3a.n3d3a \
     libBnMtkCodec \
+    libIMGegl \
+    libOpenCL \
+    libPVROCL \
     libPVRScopeServices \
     libSonyIMX230PdafLibrary \
     libSonyIMX230PdafLibraryWrapper \
@@ -653,7 +643,9 @@ PRODUCT_PACKAGES += \
     libforkexecwrap \
     libgf_ca \
     libgf_hal \
+    libglslcompiler \
     libgoodixhwfingerprint \
+    libgpu_aux \
     libhdrproc \
     libhydra \
     libifcutils_mtk \
@@ -748,6 +740,8 @@ PRODUCT_PACKAGES += \
     libtranslator_mapi_v3.0 \
     libtranslator_utils \
     libudf \
+    libufwriter \
+    libusc \
     libutinterface_custom_md \
     libutinterface_md \
     libwifi-hal \
@@ -772,6 +766,12 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.keymaster_attestation@1.0 \
     vendor.mediatek.hardware.keymaster_attestation@1.1 \
     vendor.mediatek.hardware.mdmonitor@1.0 \
+    vendor.mediatek.hardware.mms@1.0 \
+    vendor.mediatek.hardware.mms@1.1 \
+    vendor.mediatek.hardware.mms@1.2 \
+    vendor.mediatek.hardware.mms@1.3 \
+    vendor.mediatek.hardware.mms@1.4 \
+    vendor.mediatek.hardware.mms@1.5 \
     vendor.mediatek.hardware.mtkradioex@1.0 \
     vendor.mediatek.hardware.mtkradioex@1.1 \
     vendor.mediatek.hardware.mtkradioex@1.2 \
