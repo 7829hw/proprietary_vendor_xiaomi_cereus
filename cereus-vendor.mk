@@ -388,7 +388,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_ram_bt_1_1_hdr.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_ram_mcu_1_1_hdr.bin \
     vendor/xiaomi/cereus/proprietary/vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/soc1_0_ram_wifi_1_1_hdr.bin \
-    vendor/xiaomi/cereus/proprietary/vendor/lib/egl/egl.cfg:$(TARGET_COPY_OUT_VENDOR)/lib/egl/egl.cfg \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/7778c03fc30c4dd0a319ea29643d4d4b.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/7778c03fc30c4dd0a319ea29643d4d4b.ta \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/8888c03fc30c4dd0a319ea29643d4d4b.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/8888c03fc30c4dd0a319ea29643d4d4b.ta \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/c09c9c5daa504b78b0e46eda61556c3a.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/c09c9c5daa504b78b0e46eda61556c3a.ta \
@@ -397,63 +396,29 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/cereus/proprietary/vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta:$(TARGET_COPY_OUT_VENDOR)/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.widevine \
-    libwvaidl \
-    cactus_s5k5e8yx_ofilm_mipi_raw_tuning \
-    cereus_imx486_sunny_mipi_raw_tuning \
-    cereus_ov12a10_ofilm_mipi_raw_tuning \
-    cereus_s5k5e8yx_ofilm_mipi_raw_tuning \
-    cereus_s5k5e8yx_sunny_mipi_raw_tuning \
-    cereus_s5k5e8yxaux_ofilm_mipi_raw_tuning \
-    cereus_s5k5e8yxaux_sunny_mipi_raw_tuning \
     libEGL_mtk \
     libGLES_meow \
     libGLESv1_CM_mtk \
     libGLESv2_mtk \
     libMEOW_trace \
-    android.hardware.bluetooth@1.0-impl-mediatek \
-    android.hardware.power@1.3-impl-mediatek \
     audio.primary.mt6765 \
     audio.r_submix.mt6765 \
     audio.usb.mt6765 \
-    flp.default \
-    gatekeeper.mt6765 \
-    gps.default \
     gralloc.mt6765 \
-    keystore.mt6765 \
-    kmsetkey.default \
-    kmsetkey.mt6765 \
-    power.mt6765 \
-    sound_trigger.primary.mt6765 \
-    vendor.mediatek.hardware.camera.bgservice@1.1-impl \
-    vendor.mediatek.hardware.keymaster_attestation@1.1-impl \
-    vendor.mediatek.hardware.mms@1.5-impl \
-    vendor.mediatek.hardware.mtkcodecservice@1.1-impl \
-    vendor.mediatek.hardware.mtkpower@1.0-impl \
-    vendor.mediatek.hardware.nvram@1.1-impl \
-    vendor.mediatek.hardware.power@2.1-impl \
-    vendor.mediatek.hardware.pq@2.3-impl \
     vendor.mediatek.hardware.videotelephony@1.0-impl \
     vulkan.mt6765 \
-    libBnMtkCodec \
     libIMGegl \
     libJpgEncPipe \
     libMtkOmxCore \
     libMtkSpeechEnh \
     libOpenCL \
     libPVROCL \
-    libPVRScopeServices \
-    libTEECommon \
     lib_iir \
     lib_speech_enh \
-    libakl \
-    libasn1c_core \
-    libasn1c_mapi \
     libaudio_param_parser-vnd \
     libaudiocompensationfilter_vendor \
     libaudiocompensationfilterc \
     libaudiocomponentengine_vendor \
-    libaudiocomponentenginec \
     libaudiocustparam_vendor \
     libaudiodcrflt_vendor \
     libaudiofmtconv \
@@ -463,23 +428,11 @@ PRODUCT_PACKAGES += \
     libaurisysdemo \
     libbessound_hd_mtk_vendor \
     libblisrc32_vendor \
-    libbluetooth_hw_test \
-    libbluetooth_mtk \
     libbluetooth_mtk_pure \
-    libbluetooth_relayer \
-    libbluetoothem_mtk \
-    libbt-vendor \
     libbwc \
-    libcares_naptr \
-    libcarrierconfig \
     libccci_util \
-    libcharon-ss \
-    libcrypto-ss \
-    libcurl-ss \
-    libcurl_xcap_md \
     libcustom_nvram \
     libcvsd_mtk \
-    libdirect-coredump \
     libdpframework \
     libfile_op \
     libged \
@@ -489,78 +442,39 @@ PRODUCT_PACKAGES += \
     libgralloc_extra \
     libhevce_sb.ca7.android \
     libhwm \
-    libhydra \
-    libimsg_log \
     libion_mtk \
     libion_ulit \
     libipsec_ims_shr \
     libjpeg-alpha-oal_vendor \
     libjpeg-alpha_vendor \
-    libmemtrack_GL \
-    libmmprofile \
-    libmnetlink_v104 \
     libmpvr \
     libmsbc_mtk \
     libmtcloader \
-    libmtee \
     libmtk_drvb \
-    libmtkares \
     libmtkaudio_utils_vendor \
-    libmtkcam.eventcallback \
-    libmtkcam_debugutils \
-    libmtkcam_grallocutils \
-    libmtkcam_imgbuf \
-    libmtkcam_stdutils \
-    libmtkcam_sysutils \
-    libmtkcam_ulog \
     libmtkcutils \
-    libmtkhardware_legacy \
     libmtklimiter_vendor \
-    libmtknetutils \
-    libmtkperf_client_vendor \
     libmtkproperty \
     libmtkrillog \
     libmtkshifter_vendor \
-    libmtksysutils \
-    libneuropilot_hal_utils \
     libnvram \
     libnvram_daemon_callback \
     libnvram_platform \
     libnvram_sec \
-    libperfctl_vendor \
-    libpowerhal \
     libpowerhalwrap_vendor \
     libpq_cust_base \
     libpq_prot \
-    librgbwlightsensor \
-    libsimaka \
     libspeech_enh_lib \
-    libspeechparser_vendor \
     libsrv_um \
-    libssl-ss \
     libstagefrighthw \
-    libstrongswan \
     libsysenv \
     libthha \
-    libtqvalidate \
-    libtranslator_mapi_v3.0 \
-    libtranslator_utils \
-    libudf \
     libufwriter \
     libusc \
-    libutinterface_custom_md \
-    libutinterface_md \
     libvcodec_oal \
     libvcodec_utility \
     libverno \
-    libwo \
-    vendor.mediatek.hardware.audio@5.1 \
-    vendor.mediatek.hardware.camera.bgservice@1.0 \
-    vendor.mediatek.hardware.camera.bgservice@1.1 \
     vendor.mediatek.hardware.gpu@1.0 \
-    vendor.mediatek.hardware.keymaster_attestation@1.0 \
-    vendor.mediatek.hardware.keymaster_attestation@1.1 \
-    vendor.mediatek.hardware.mdmonitor@1.0 \
     vendor.mediatek.hardware.mms@1.0 \
     vendor.mediatek.hardware.mms@1.1 \
     vendor.mediatek.hardware.mms@1.2 \
@@ -568,23 +482,16 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mms@1.4 \
     vendor.mediatek.hardware.mms@1.5 \
     vendor.mediatek.hardware.mtkcodecservice@1.1 \
-    vendor.mediatek.hardware.nvram@1.0 \
-    vendor.mediatek.hardware.nvram@1.1 \
     vendor.mediatek.hardware.power@2.0 \
     vendor.mediatek.hardware.power@2.1 \
     vendor.mediatek.hardware.pq@2.0 \
-    vendor.mediatek.hardware.pq@2.1 \
-    vendor.mediatek.hardware.pq@2.2 \
-    vendor.mediatek.hardware.pq@2.3 \
     vendor.mediatek.hardware.videotelephony@1.0 \
-    vendor.microtrust.hardware.capi@2.0 \
     libDR \
     libHEVCdec_sa.ca7.android \
     libJpgDecPipe \
     libMtkOmxAdpcmDec \
     libMtkOmxAlacDec \
     libMtkOmxApeDec \
-    libMtkOmxG711Dec \
     libMtkOmxGsmDec \
     libMtkOmxMp3Dec \
     libMtkOmxVdecEx \
@@ -600,7 +507,6 @@ PRODUCT_PACKAGES += \
     libmhalImageCodec \
     libmnl_mtk \
     libmp4enc_sa.ca7 \
-    libmp4enc_xa.ca7 \
     libstorage_otp \
     libthermalalgo \
     libvc1dec_sa.ca7 \
@@ -609,25 +515,49 @@ PRODUCT_PACKAGES += \
     libvolte_xdmc_shr \
     libvp8dec_sa.ca7 \
     libvp9dec_sa.ca7 \
-    libvt_custom \
     cactus_hi556_sunny_mipi_raw_IdxMgr \
     cactus_ov13855_ofilm_mipi_raw_IdxMgr \
     cactus_s5k3l8_sunny_mipi_raw_IdxMgr \
     cactus_s5k5e8yx_ofilm_mipi_raw_IdxMgr \
+    cactus_s5k5e8yx_ofilm_mipi_raw_tuning \
     cereus_imx486_sunny_mipi_raw_IdxMgr \
+    cereus_imx486_sunny_mipi_raw_tuning \
     cereus_ov12a10_ofilm_mipi_raw_IdxMgr \
+    cereus_ov12a10_ofilm_mipi_raw_tuning \
     cereus_s5k5e8yx_ofilm_mipi_raw_IdxMgr \
+    cereus_s5k5e8yx_ofilm_mipi_raw_tuning \
     cereus_s5k5e8yx_sunny_mipi_raw_IdxMgr \
+    cereus_s5k5e8yx_sunny_mipi_raw_tuning \
     cereus_s5k5e8yxaux_ofilm_mipi_raw_IdxMgr \
+    cereus_s5k5e8yxaux_ofilm_mipi_raw_tuning \
     cereus_s5k5e8yxaux_sunny_mipi_raw_IdxMgr \
+    cereus_s5k5e8yxaux_sunny_mipi_raw_tuning \
     com.fingerprints.extension@1.0 \
+    android.hardware.bluetooth@1.0-impl-mediatek \
     android.hardware.camera.provider@2.4-impl-mediatek \
     android.hardware.gnss@2.0-impl-mediatek \
+    android.hardware.power@1.3-impl-mediatek \
+    flp.default \
     fpc_fingerprint.mt6765 \
+    gatekeeper.mt6765 \
     gf_fingerprint.mt6765 \
+    gps.default \
     hwcomposer.mt6765 \
+    keystore.mt6765 \
+    kmsetkey.default \
+    kmsetkey.mt6765 \
+    power.mt6765 \
     sensors.mt6765 \
+    sound_trigger.primary.mt6765 \
+    vendor.mediatek.hardware.camera.bgservice@1.1-impl \
     vendor.mediatek.hardware.camera.lomoeffect@1.0-impl \
+    vendor.mediatek.hardware.keymaster_attestation@1.1-impl \
+    vendor.mediatek.hardware.mms@1.5-impl \
+    vendor.mediatek.hardware.mtkcodecservice@1.1-impl \
+    vendor.mediatek.hardware.mtkpower@1.0-impl \
+    vendor.mediatek.hardware.nvram@1.1-impl \
+    vendor.mediatek.hardware.power@2.1-impl \
+    vendor.mediatek.hardware.pq@2.3-impl \
     lbs_hidl_service-impl \
     lib3a.ae.core \
     lib3a.ae \
@@ -642,6 +572,8 @@ PRODUCT_PACKAGES += \
     lib3a.lce \
     lib3a.log \
     lib3a.n3d3a \
+    libBnMtkCodec \
+    libPVRScopeServices \
     libSonyIMX230PdafLibrary \
     libSonyIMX230PdafLibraryWrapper \
     libSonyIMX338PdafLibrary \
@@ -650,9 +582,19 @@ PRODUCT_PACKAGES += \
     libSonyIMX386PdafLibraryWrapper \
     libSonyIMX519PdafLibrary \
     libSonyIMX519PdafLibraryWrapper \
+    libTEECommon \
     lib_bsscore \
     libabfadp \
     libacdk \
+    libakl \
+    libasn1c_core \
+    libasn1c_mapi \
+    libaudiocomponentenginec \
+    libbluetooth_hw_test \
+    libbluetooth_mtk \
+    libbluetooth_relayer \
+    libbluetoothem_mtk \
+    libbt-vendor \
     libcam.feature_utils \
     libcam.hal3a.cctsvr \
     libcam.hal3a.log \
@@ -691,6 +633,13 @@ PRODUCT_PACKAGES += \
     libcamdrv_twin \
     libcameracustom.eis \
     libcameracustom \
+    libcares_naptr \
+    libcarrierconfig \
+    libcharon-ss \
+    libcrypto-ss \
+    libcurl-ss \
+    libcurl_xcap_md \
+    libdirect-coredump \
     libeffecthal.base \
     libfeature.face \
     libfeature.stereo.provider \
@@ -706,15 +655,23 @@ PRODUCT_PACKAGES += \
     libgf_hal \
     libgoodixhwfingerprint \
     libhdrproc \
+    libhydra \
     libifcutils_mtk \
     libimageio \
     libimageio_plat_drv \
     libimageio_plat_pipe \
+    libimsg_log \
     libkmsetkey \
     libksensor \
     liblpcnr \
+    libmemtrack_GL \
     libmfllcore \
+    libmmprofile \
+    libmnetlink_v104 \
+    libmtee \
     libmtk-ril \
+    libmtkares \
+    libmtkcam.eventcallback \
     libmtkcam.featurepipe.capture \
     libmtkcam.featurepipe.streaming \
     libmtkcam.featurepipe.vsdof_util \
@@ -725,15 +682,18 @@ PRODUCT_PACKAGES += \
     libmtkcam_3rdparty \
     libmtkcam_calibration_convertor \
     libmtkcam_calibration_provider \
+    libmtkcam_debugutils \
     libmtkcam_device3 \
     libmtkcam_device3_app \
     libmtkcam_exif \
     libmtkcam_fdvt \
     libmtkcam_featurepolicy \
     libmtkcam_fwkutils \
+    libmtkcam_grallocutils \
     libmtkcam_hwnode \
     libmtkcam_hwutils \
     libmtkcam_imem \
+    libmtkcam_imgbuf \
     libmtkcam_metadata \
     libmtkcam_metastore \
     libmtkcam_modulefactory_aaa \
@@ -756,26 +716,52 @@ PRODUCT_PACKAGES += \
     libmtkcam_pipelinepolicy_factory \
     libmtkcam_prerelease \
     libmtkcam_rsc \
+    libmtkcam_stdutils \
     libmtkcam_streamutils \
     libmtkcam_synchelper \
+    libmtkcam_sysutils \
     libmtkcam_tuning_utils \
+    libmtkcam_ulog \
     libmtkconfig \
     libmtkconfigutils \
+    libmtkhardware_legacy \
     libmtknetcap \
+    libmtknetutils \
+    libmtkperf_client_vendor \
     libmtkrilutils \
+    libmtksysutils \
     libmtktinyxml \
     libmtkutils \
+    libneuropilot_hal_utils \
+    libperfctl_vendor \
+    libpowerhal \
     libratconfig \
+    librgbwlightsensor \
     librilfusion \
     libsensor_custom \
+    libsimaka \
+    libspeechparser_vendor \
+    libssl-ss \
     libstereoinfoaccessor_vsdof \
+    libstrongswan \
+    libtqvalidate \
+    libtranslator_mapi_v3.0 \
+    libtranslator_utils \
+    libudf \
+    libutinterface_custom_md \
+    libutinterface_md \
     libwifi-hal \
     libwifitest \
+    libwo \
     libwpfa \
+    libwvaidl \
     libmtkcam_streaminfo_plugin-p1stt \
     vendor.goodix.hardware.biometrics.fingerprint@2.1 \
     vendor.mediatek.hardware.atci@1.0 \
+    vendor.mediatek.hardware.audio@5.1 \
     vendor.mediatek.hardware.camera.atms@1.0 \
+    vendor.mediatek.hardware.camera.bgservice@1.0 \
+    vendor.mediatek.hardware.camera.bgservice@1.1 \
     vendor.mediatek.hardware.camera.frhandler@1.0 \
     vendor.mediatek.hardware.camera.lomoeffect@1.0 \
     vendor.mediatek.hardware.camera.postproc@1.0 \
@@ -783,6 +769,9 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.engineermode@1.0 \
     vendor.mediatek.hardware.engineermode@1.1 \
     vendor.mediatek.hardware.engineermode@1.2 \
+    vendor.mediatek.hardware.keymaster_attestation@1.0 \
+    vendor.mediatek.hardware.keymaster_attestation@1.1 \
+    vendor.mediatek.hardware.mdmonitor@1.0 \
     vendor.mediatek.hardware.mtkradioex@1.0 \
     vendor.mediatek.hardware.mtkradioex@1.1 \
     vendor.mediatek.hardware.mtkradioex@1.2 \
@@ -793,7 +782,13 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mtkradioex@1.7 \
     vendor.mediatek.hardware.mtkradioex@1.8 \
     vendor.mediatek.hardware.mtkradioex@1.9 \
+    vendor.mediatek.hardware.nvram@1.0 \
+    vendor.mediatek.hardware.nvram@1.1 \
     vendor.mediatek.hardware.power@1.1 \
+    vendor.mediatek.hardware.pq@2.1 \
+    vendor.mediatek.hardware.pq@2.2 \
+    vendor.mediatek.hardware.pq@2.3 \
+    vendor.microtrust.hardware.capi@2.0 \
     android.hardware.gpu@1.0-service.xml \
     atci_service \
     atcid \
@@ -811,6 +806,7 @@ PRODUCT_PACKAGES += \
     gsm0710muxd \
     android.hardware.biometrics.fingerprint@2.1-service \
     android.hardware.bluetooth@1.0-service-mediatek \
+    android.hardware.drm-service.widevine \
     android.hardware.gnss@2.0-service-mediatek \
     android.hardware.sensors@2.0-service-mediatek \
     android.hardware.usb@1.1-service-mediatek \
